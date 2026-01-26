@@ -1,0 +1,82 @@
+<div class="assessments-container">
+
+  <!-- Header -->
+  <div class="header">
+    <h2>📝 Liste des évaluations</h2>
+
+    <button class="btn btn-primary" (click)="addNewAssessment()">
+      ➕ Nouvelle évaluation
+    </button>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="loading" class="loading">
+    Chargement des évaluations...
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Tableau -->
+  <table *ngIf="!loading && assessments.length > 0" class="assessments-table">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Poids (%)</th>
+        <th>Date</th>
+        <th>Cours</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let assessment of assessments">
+        <!-- Type (EXAM, TEST, ASSIGNMENT...) -->
+        <td>
+          {{ assessment.type }}
+        </td>
+
+        <!-- Weight -->
+        <td>
+          {{ assessment.weight }} %
+        </td>
+
+        <!-- Date -->
+        <td>
+          {{ assessment.date | date:'dd/MM/yyyy' }}
+        </td>
+
+        <!-- Course -->
+        <td>
+          {{ assessment.courseId || '—' }}
+        </td>
+
+        <!-- Actions -->
+        <td class="actions">
+          <button
+            class="btn btn-warning"
+            (click)="editAssessment(assessment.id!)"
+          >
+            ✏️ Modifier
+          </button>
+
+          <button
+            class="btn btn-danger"
+            (click)="removeAssessment(assessment.id!)"
+          >
+            🗑️ Supprimer
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Aucun résultat -->
+  <div *ngIf="!loading && assessments.length === 0" class="empty">
+    Aucune évaluation trouvée.
+  </div>
+
+</div>
+

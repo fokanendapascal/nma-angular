@@ -1,0 +1,63 @@
+<div class="courses-container">
+
+  <div class="header">
+    <h2>📚 Liste des cours</h2>
+
+    <button class="btn btn-primary" (click)="addNewCourse()">
+      ➕ Nouveau cours
+    </button>
+  </div>
+
+  <!-- Chargement -->
+  <div *ngIf="loading" class="loading">
+    Chargement des cours...
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Tableau -->
+  <table *ngIf="!loading && courses.length > 0" class="courses-table">
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Titre</th>
+        <th>Crédits</th>
+        <th>Niveau</th>
+        <th>EnseignantId</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let course of courses">
+        <td>{{ course.code }}</td>
+        <td>{{ course.title }}</td>
+        <td>{{ course.credit }}</td>
+        <td>{{ course.level }}</td>
+        <td>
+          {{ course.teacherId || '—' }}
+        </td>
+
+        <td class="actions">
+          <button class="btn btn-warning" (click)="editCourse(course.id!)">
+            ✏️ Modifier
+          </button>
+
+          <button class="btn btn-danger" (click)="removeCourse(course.id!)">
+            🗑️ Supprimer
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Aucun résultat -->
+  <div *ngIf="!loading && courses.length === 0" class="empty">
+    Aucun cours trouvé.
+  </div>
+
+</div>
+

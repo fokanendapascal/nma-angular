@@ -1,0 +1,103 @@
+<div class="new-course-container">
+
+    <h2>➕ Nouveau cours</h2>
+
+    <!-- Erreur globale -->
+    <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="courseForm" (ngSubmit)="submit()" novalidate>
+
+        <!-- Code -->
+        <div class="form-group">
+            <label>Code du cours</label>
+            <input
+                type="text"
+                class="form-control"
+                formControlName="code"
+                placeholder="Ex: INFO101"
+            />
+            <small class="error" *ngIf="courseForm.get('code')?.touched && courseForm.get('code')?.invalid">
+                Le code est obligatoire
+            </small>
+        </div>
+
+        <!-- Titre -->
+        <div class="form-group">
+            <label>Titre du cours</label>
+            <input
+                type="text"
+                class="form-control"
+                formControlName="title"
+                placeholder="Ex: Introduction à l'informatique"
+            />
+            <small class="error" *ngIf="courseForm.get('title')?.touched && courseForm.get('title')?.invalid">
+                Le titre est obligatoire
+            </small>
+        </div>
+
+        <!-- Crédits -->
+        <div class="form-group">
+            <label>Crédits</label>
+            <input
+                type="number"
+                class="form-control"
+                formControlName="credit"
+                min="1"
+            />
+            <small class="error" *ngIf="courseForm.get('credit')?.touched && courseForm.get('credit')?.invalid">
+                Le nombre de crédits doit être ≥ 1
+            </small>
+        </div>
+
+        <!-- Niveau -->
+        <div class="form-group">
+            <label>Niveau</label>
+            <select class="form-control" formControlName="level">
+                <option value="">-- Sélectionner --</option>
+                <option value="L1">Licence 1</option>
+                <option value="L2">Licence 2</option>
+                <option value="L3">Licence 3</option>
+                <option value="M1">Master 1</option>
+                <option value="M2">Master 2</option>
+            </select>
+            <small class="error" *ngIf="courseForm.get('level')?.touched && courseForm.get('level')?.invalid">
+                Le niveau est obligatoire
+            </small>
+        </div>
+
+        <!-- Enseignant -->
+        <div class="form-group">
+            <label>ID de l'enseignant</label>
+            <input
+                type="number"
+                class="form-control"
+                formControlName="teacherId"
+                placeholder="ID enseignant"
+            />
+            <small class="error" *ngIf="courseForm.get('teacherId')?.touched && courseForm.get('teacherId')?.invalid">
+                L'enseignant est obligatoire
+            </small>
+        </div>
+
+        <!-- Boutons -->
+        <div class="actions">
+            <button type="submit" class="btn btn-primary" [disabled]="loading">
+              💾 Enregistrer
+            </button>
+
+            <button type="button" class="btn btn-secondary" (click)="cancel()">
+              ↩️ Annuler
+            </button>
+        </div>
+
+    </form>
+
+    <!-- Loader -->
+    <div *ngIf="loading" class="loading">
+        Enregistrement en cours...
+    </div>
+
+</div>
+
