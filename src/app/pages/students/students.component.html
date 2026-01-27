@@ -21,7 +21,6 @@
                     <th>Code Étudiant</th>
                     <th>Niveau</th>
                     <th>User ID</th>
-                    <th>Candidatures (Stages)</th>
                     <th class="text-center">Actions</th>
                 </tr>
             </thead>
@@ -29,7 +28,7 @@
                 <tr *ngFor="let student of students">
                     <td>{{ student.id }}</td>
                     <td class="fw-bold">
-                        {{ student.studentCode }}
+                        {{ student.matricule }}
                         <span *ngIf="student.submittedApplications?.length > 0"
                             class="badge rounded-pill bg-primary ms-2">
                         {{ student.submittedApplications.length }}
@@ -38,30 +37,6 @@
                     <td>{{ student.level }}</td>
                     <td>
                         <span class="badge bg-light text-dark">ID: {{ student.userId }}</span>
-                    </td>
-
-                    <td>
-                        <div *ngIf="student.submittedApplications?.length > 0; else noApps" class="d-flex flex-wrap gap-2">
-                        <div *ngFor="let app of student.submittedApplications"
-                            class="d-flex flex-column border rounded p-1 bg-white shadow-sm"
-                            style="min-width: 150px;">
-                            <span class="badge bg-primary mb-1">
-                            {{ app.internship ? app.internship.title : "Stage inconnu" }}
-                            </span>
-                            <div class="d-flex justify-content-between align-items-center px-1" style="font-size: 0.7rem;">
-                            <span class="text-muted italic">
-                                {{ app.applicationDate | date:'dd/MM/yyyy' }}
-                            </span>
-                            <span class="fw-bold"
-                                    [ngClass]="app.status === 'ACCEPTED' ? 'text-success' : 'text-warning'">
-                                {{ app.status }}
-                            </span>
-                            </div>
-                        </div>
-                        </div>
-                        <ng-template #noApps>
-                        <span class="text-muted small">Aucune candidature</span>
-                        </ng-template>
                     </td>
 
                     <td class="text-center">

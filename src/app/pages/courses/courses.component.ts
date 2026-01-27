@@ -19,8 +19,8 @@ export class CoursesComponent implements OnInit {
     errorMessage: string | null = null;
 
     constructor(
-      private courseService: CourseService,
-      private router : Router
+        private courseService: CourseService,
+        private router : Router
     ) {}
 
     ngOnInit(): void {
@@ -68,16 +68,16 @@ export class CoursesComponent implements OnInit {
 
     removeCourse(id: number): void {
         if (confirm("Êtes-vous sûr de vouloir supprimer ce cours ?")) {
-        // On ne met pas loading = true pour ne pas faire disparaître le tableau
-        this.courseService.deleteCourse(id).subscribe({
-            next: () => {
-            this.fetchCourses();
-            },
-            error: (err) => {
-            console.error(`Erreur suppression:`, err);
-            alert("Erreur lors de la suppression du cours");
-            }
-        });
+            // On ne met pas loading = true pour ne pas faire disparaître le tableau
+            this.courseService.deleteCourse(id).subscribe({
+                next: () => {
+                    this.fetchCourses();
+                },
+                error: (err) => {
+                    console.error(`Erreur suppression:`, err);
+                    alert("Erreur lors de la suppression du cours");
+                }
+            });
         }
     }
 

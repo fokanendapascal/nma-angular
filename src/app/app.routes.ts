@@ -15,6 +15,8 @@ import { NewTeacherComponent } from './components/forms/teacher/new-teacher.comp
 import { NewStudentComponent } from './components/forms/student/new-student.component';
 import { NewCourseComponent } from './components/forms/course/new-course.component';
 import { NewAssessmentComponent } from './components/forms/assessment/new-assessment.component';
+import { NewNoteComponent } from './components/forms/note/new-note.component';
+import { StatistiquesComponent } from './pages/statistiques/statistiques.component';
 
 export const routes: Routes = [
 
@@ -52,7 +54,11 @@ export const routes: Routes = [
             { path: 'assessments/edit/:id', component: NewAssessmentComponent  },
             { path: 'assessments', component: AssessmentsComponent, title: 'Évaluations' },
 
-            { path: 'notes', component: NotesComponent, title: 'Notes' }
+            { path: 'notes/new', component: NewNoteComponent },
+            { path: 'notes/edit/:id', component: NewNoteComponent },
+            { path: 'notes', component: NotesComponent, title: 'Notes' },
+
+            { path: 'stats', component: StatistiquesComponent, title: 'Statistiques' }
         ]
 
     },

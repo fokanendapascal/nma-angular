@@ -27,7 +27,7 @@ export class NewStudentComponent implements OnInit {
         private studentService: StudentService
     ) {
         this.studentForm = this.fb.group({
-        studentCode: ['', Validators.required],
+        matricule: ['', Validators.required],
         level: ['', Validators.required],
         userId: ['']
         });
@@ -64,7 +64,7 @@ export class NewStudentComponent implements OnInit {
                 // Angular cherche 'studentCode' et 'level' dans 'data'
                 // et les place dans les inputs correspondants.
                 this.studentForm.patchValue({
-                    studentCode: data.studentCode,
+                    matricule: data.matricule,
                     level: data.level,
                     userId: data.userId || this.userId
                 });

@@ -1,0 +1,35 @@
+<div class="new-note-container">
+    <h2>➕ Nouvelle note</h2>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <form [formGroup]="noteForm" (ngSubmit)="submit()">
+
+        <div class="form-group">
+            <label>Score (/20)</label>
+            <input type="number" formControlName="score" min="0" max="20">
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input type="checkbox" formControlName="validated">
+                Note validée
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label>ID Étudiant</label>
+            <input type="number" formControlName="studentId">
+        </div>
+
+        <div class="form-group">
+            <label>ID Évaluation</label>
+            <input type="number" formControlName="assessmentId">
+        </div>
+
+        <div class="actions">
+            <button type="submit" [disabled]="loading">💾 Enregistrer</button>
+            <button type="button" (click)="cancel()">↩️ Annuler</button>
+        </div>
+    </form>
+</div>

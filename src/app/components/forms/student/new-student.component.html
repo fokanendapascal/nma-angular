@@ -18,8 +18,8 @@
         <div class="row">
             <div class="col-md-6 mb-3">
                 <label class="form-label">Code Étudiant</label>
-                <input type="text" class="form-control" formControlName="studentCode"
-                    [class.is-invalid]="studentForm.get('studentCode')?.touched && studentForm.get('studentCode')?.invalid">
+                <input type="text" class="form-control" formControlName="matricule"
+                    [class.is-invalid]="studentForm.get('matricule')?.touched && studentForm.get('matricule')?.invalid">
                 <div class="invalid-feedback">Le matricule est obligatoire</div>
             </div>
 

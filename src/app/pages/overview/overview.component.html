@@ -1,1 +1,36 @@
-<p>overview.component works!</p>
+<div class="overview-container">
+    <h2>📊 Tableau de bord</h2>
+
+    <div *ngIf="loading" class="loading">
+        Chargement des données...
+    </div>
+
+    <div *ngIf="errorMessage" class="error">
+        {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!loading && !errorMessage" class="cards">
+
+        <div class="card" (click)="goTo('/courses')">
+            <h3>📚 Cours</h3>
+            <p>{{ totalCourses }}</p>
+        </div>
+
+        <div class="card" (click)="goTo('/assessments')">
+            <h3>📝 Évaluations</h3>
+            <p>{{ totalAssessments }}</p>
+        </div>
+
+        <div class="card" (click)="goTo('/notes')">
+            <h3>🎓 Notes</h3>
+            <p>{{ totalNotes }}</p>
+        </div>
+
+        <div class="card highlight" (click)="goTo('/statistiques')">
+            <h3>📈 Statistiques</h3>
+            <p>Voir</p>
+        </div>
+
+    </div>
+</div>
+

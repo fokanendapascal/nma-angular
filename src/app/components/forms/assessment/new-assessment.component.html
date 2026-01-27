@@ -1,68 +1,68 @@
 <div class="new-assessment-container">
-  <h2>➕ Nouvelle évaluation</h2>
+    <h2>➕ Nouvelle évaluation</h2>
 
-  <div *ngIf="errorMessage" class="alert alert-danger">
-    {{ errorMessage }}
-  </div>
-
-  <form [formGroup]="assessmentForm" (ngSubmit)="submit()" novalidate>
-
-    <!-- Type -->
-    <div class="form-group">
-      <label>Type d’évaluation</label>
-      <select class="form-control" formControlName="type">
-        <option value="">-- Sélectionner --</option>
-        <option value="EXAM">Examen</option>
-        <option value="TEST">Test</option>
-        <option value="ASSIGNMENT">Travail</option>
-      </select>
-      <small *ngIf="assessmentForm.get('type')?.touched && assessmentForm.get('type')?.invalid" class="error">
-        Le type est obligatoire
-      </small>
+    <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
     </div>
 
-    <!-- Weight -->
-    <div class="form-group">
-      <label>Poids (%)</label>
-      <input type="number" class="form-control" formControlName="weight" min="0" max="100"/>
-      <small *ngIf="assessmentForm.get('weight')?.touched && assessmentForm.get('weight')?.invalid" class="error">
-        Le poids doit être entre 0 et 100
-      </small>
+    <form [formGroup]="assessmentForm" (ngSubmit)="submit()" novalidate>
+
+        <!-- Type -->
+        <div class="form-group">
+            <label>Type d’évaluation</label>
+            <select class="form-control" formControlName="type">
+                <option value="">-- Sélectionner --</option>
+                <option value="EXAM">Examen</option>
+                <option value="TEST">Test</option>
+                <option value="ASSIGNMENT">Travail</option>
+            </select>
+            <small *ngIf="assessmentForm.get('type')?.touched && assessmentForm.get('type')?.invalid" class="error">
+              Le type est obligatoire
+            </small>
+        </div>
+
+        <!-- Weight -->
+        <div class="form-group">
+            <label>Poids (%)</label>
+            <input type="number" class="form-control" formControlName="weight" min="0" max="100"/>
+            <small *ngIf="assessmentForm.get('weight')?.touched && assessmentForm.get('weight')?.invalid" class="error">
+              Le poids doit être entre 0 et 100
+            </small>
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" class="form-control" formControlName="date"/>
+            <small *ngIf="assessmentForm.get('date')?.touched && assessmentForm.get('date')?.invalid" class="error">
+                La date est obligatoire
+            </small>
+        </div>
+
+        <!-- Course -->
+        <div class="form-group">
+            <label>Cours</label>
+            <select class="form-control" formControlName="courseId">
+                <option value="">-- Sélectionner --</option>
+                <option *ngFor="let course of courses" [value]="course.id">
+                  {{ course.title }} ({{ course.code }})
+                </option>
+            </select>
+            <small *ngIf="assessmentForm.get('courseId')?.touched && assessmentForm.get('courseId')?.invalid" class="error">
+              Le cours est obligatoire
+            </small>
+        </div>
+
+        <!-- Buttons -->
+        <div class="actions">
+            <button type="submit" class="btn btn-primary" [disabled]="loading">💾     Enregistrer</button>
+            <button type="button" class="btn btn-secondary" (click)="cancel()">↩️ Annuler</button>
+        </div>
+
+    </form>
+
+    <div *ngIf="loading" class="loading">
+        Création en cours...
     </div>
-
-    <!-- Date -->
-    <div class="form-group">
-      <label>Date</label>
-      <input type="date" class="form-control" formControlName="date"/>
-      <small *ngIf="assessmentForm.get('date')?.touched && assessmentForm.get('date')?.invalid" class="error">
-        La date est obligatoire
-      </small>
-    </div>
-
-    <!-- Course -->
-    <div class="form-group">
-      <label>Cours</label>
-      <select class="form-control" formControlName="courseId">
-        <option value="">-- Sélectionner --</option>
-        <option *ngFor="let course of courses" [value]="course.id">
-          {{ course.title }} ({{ course.code }})
-        </option>
-      </select>
-      <small *ngIf="assessmentForm.get('courseId')?.touched && assessmentForm.get('courseId')?.invalid" class="error">
-        Le cours est obligatoire
-      </small>
-    </div>
-
-    <!-- Buttons -->
-    <div class="actions">
-      <button type="submit" class="btn btn-primary" [disabled]="loading">💾 Enregistrer</button>
-      <button type="button" class="btn btn-secondary" (click)="cancel()">↩️ Annuler</button>
-    </div>
-
-  </form>
-
-  <div *ngIf="loading" class="loading">
-    Création en cours...
-  </div>
 </div>
 

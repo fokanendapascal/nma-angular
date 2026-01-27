@@ -1,0 +1,133 @@
+/* Conteneur principal */
+.assessments-container {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* États */
+.loading,
+.empty {
+  text-align: center;
+  padding: 1.5rem;
+  font-style: italic;
+  color: #6c757d;
+}
+
+.error {
+  background: #fdecea;
+  color: #842029;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Tableau */
+.assessments-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.assessments-table thead {
+  background-color: #f8f9fa;
+}
+
+.assessments-table th,
+.assessments-table td {
+  padding: 0.75rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.assessments-table th {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: #495057;
+}
+
+.assessments-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.assessments-table tbody tr:hover {
+  background-color: #f1f5ff;
+}
+
+/* Colonne Type (badge style) */
+.assessments-table td:first-child {
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Boutons */
+.btn {
+  border: none;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Couleurs boutons */
+.btn-primary {
+  background-color: #0d6efd;
+  color: #fff;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #212529;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .assessments-table {
+    font-size: 0.85rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

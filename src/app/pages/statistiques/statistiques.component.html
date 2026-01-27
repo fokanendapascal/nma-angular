@@ -1,0 +1,16 @@
+<div class="stats-container" *ngIf="!loading">
+    <h2>Résumé des performances</h2>
+
+    <div style="display: block; width: 300px; margin: auto;">
+        <canvas baseChart
+                [data]="pieChartData"
+                [options]="pieChartOptions"
+                [type]="pieChartType">
+        </canvas>
+    </div>
+
+    <div class="stats-grid">
+        <p>Moyenne : {{ moyenneGenerale }}/20</p>
+        <p>Taux de réussite : {{ tauxValidation }}%</p>
+    </div>
+</div>

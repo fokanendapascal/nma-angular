@@ -33,7 +33,6 @@
                 <tr>
                     <th>Département</th>
                     <th>Grade / Spécialité</th>
-                    <th>Conventions</th>
                     <th class="text-center">Actions</th>
                 </tr>
             </thead>
@@ -48,9 +47,7 @@
                         <strong>{{ teacher.grade }}</strong><br/>
                         <small class="text-muted">{{ teacher.specialty }}</small>
                     </td>
-                    <td>
-                        {{ teacher.validatedAgreements?.length || 0 }} convention(s)
-                    </td>
+
                     <td class="text-center">
                         <div class="btn-group">
                             <button class="btn btn-sm btn-outline-warning" (click)="editTeacher(teacher.id)">
